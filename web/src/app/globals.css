@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* =========================================================
+   Brainum design tokens
+   Every colour, font, radius and shadow used on the site
+   lives here. Tailwind generates utilities from @theme,
+   e.g. bg-ink, text-brand, border-line, font-mono, font-logo.
+   ========================================================= */
+@theme {
+  /* Neutrals */
+  --color-ink: #0a0f1c;
+  --color-ink-2: #161d2e;
+  --color-ink-3: #2a3347;
+  --color-paper: #f6f7f9;
+  --color-line: #e2e5eb;
+  --color-line-2: #cdd2db;
+  --color-muted: #5a6375;
+  --color-muted-2: #8790a1;
+
+  /* Brand */
+  --color-brand: #1e4bff; /* Brainum Blue — the one accent */
+  --color-brand-600: #1638d9;
+  --color-brand-100: #dce4ff;
+  --color-brand-50: #eef2ff;
+  --color-bp: #0b1e4a; /* blueprint blue */
+  --color-bp-2: #0f2860;
+  --color-bp-text: #afc0ec;
+  --color-signal: #c6f432; /* sparing highlight */
+
+  /* Status */
+  --color-ok: #12b76a;
+  --color-warn: #f79009;
+
+  /* Type */
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-logo: var(--font-pacifico), cursive;
+
+  /* Shape */
+  --radius-card: 22px;
+  --radius-inner: 14px;
+  --shadow-soft: 0 1px 2px rgb(10 15 28 / 0.04), 0 8px 24px -8px rgb(10 15 28 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(10 15 28 / 0.04), 0 24px 60px -20px rgb(10 15 28 / 0.25);
+  --shadow-brand: 0 8px 24px -10px rgb(30 75 255 / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.18);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Animations */
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-flow: flow 1.6s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-draw: draw 1.4s 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -14;
+    }
+  }
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+/* =========================================================
+   Base
+   ========================================================= */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    overflow-x: hidden;
+  }
+  section[id] {
+    scroll-margin-top: 80px;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-[-0.035em] text-balance;
+    line-height: 1.02;
+  }
+}
+
+/* =========================================================
+   Shared utilities
+   ========================================================= */
+@utility container-site {
+  margin-inline: auto;
+  max-width: 1240px;
+  padding-inline: clamp(16px, 4vw, 40px);
+}
+
+/* Blueprint grid backgrounds */
+@utility bg-blueprint {
+  background-color: var(--color-bp);
+  background-image:
+    linear-gradient(rgb(140 170 255 / 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(140 170 255 / 0.13) 1px, transparent 1px),
+    linear-gradient(rgb(140 170 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(140 170 255 / 0.06) 1px, transparent 1px);
+  background-size:
+    80px 80px,
+    80px 80px,
+    16px 16px,
+    16px 16px;
+}
+@utility bg-grid-light {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Scroll reveal (driven by components/ui/Reveal.tsx) */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+  &[data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

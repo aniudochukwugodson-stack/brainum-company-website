@@ -1,0 +1,98 @@
+At the end of 2025, Nigeria crossed a milestone. According to the Nigerian Communications Commission, broadband penetration reached **51.97% in December 2025**, up from 44.43% a year earlier. More than half the country is now on a broadband connection.
+
+That's the good news. The less comfortable news is that it got noticeably more expensive to use. In January 2025 the NCC approved a tariff adjustment of up to 50% for calls, SMS and data, and operators passed it on within weeks. BusinessDay's analysis found the average price of a 1GB bundle across the four major networks rose from about ₦287.50 to ₦475.
+
+<Stats
+  items={[
+    ["51.97%", "broadband penetration, December 2025 (NCC)"],
+    ["~65%", "rise in the average 1GB bundle price after the 2025 tariff review"],
+    ["60%", "of African mobile internet users still connect on 3G smartphones or feature phones (GSMA)"],
+  ]}
+/>
+
+Put those together and you get the reality most Nigerian apps live in: **more users, on more varied devices, paying more for every megabyte**. The apps that win are the ones that respect that. Here's how we design and build for it.
+
+## 1. Treat every megabyte as the user's money
+
+When data is expensive, a bloated app isn't just slow — it's a cost your customer pays every time they open it. Users notice. They uninstall the 150MB app to make room for photos, and they stop opening the web app that downloads 5MB of JavaScript to show a login form.
+
+What we do:
+
+- **Set a weight budget on day one.** For a web app, we aim for the first screen to load in under 200KB of compressed JavaScript. For mobile, we track install size in CI and fail the build if it jumps unexpectedly.
+- **Serve images at the size they're displayed.** Modern formats (AVIF, WebP) and responsive sizes routinely cut image weight by more than half. In Next.js, `next/image` does most of this for you.
+- **Cache aggressively.** Static assets get long cache lifetimes and content-hashed filenames, so a returning user downloads almost nothing.
+- **Never autoplay video.** Show a poster image and let the user decide.
+
+<Callout title="A quick test">
+  Open your product on a mid-range Android phone with Chrome DevTools throttled to "Slow 4G". If you wouldn't wait for
+  it, neither will your customers.
+</Callout>
+
+<PostImage caption="On a moving bus, ‘loading’ is the normal state. Design for it." />
+
+## 2. Design for "offline" as a normal state, not an error
+
+Connectivity in Nigeria isn't on or off — it's patchy. A rider moves between areas with good coverage and dead zones. An office loses power and the router goes with it. A user switches from Wi-Fi to mobile data in the middle of a payment.
+
+An **offline-first** approach treats the network as something that might be there, rather than something that always is:
+
+1. **Write to the device first.** When a driver marks a delivery complete, save it locally and show success immediately. Sync to the server in the background.
+2. **Queue and retry.** Failed requests go into a queue that retries with exponential back-off when the connection returns.
+3. **Make every write idempotent.** If a request is retried, the server must recognise it and not create a duplicate. A client-generated ID on every action does the job.
+4. **Show sync state honestly.** A small "3 updates waiting to sync" indicator builds far more trust than a spinner that never ends.
+
+On the web, a Service Worker can cache the app shell and key data so the product opens instantly even with no connection. On mobile, SQLite (or a wrapper like WatermelonDB or Drift) gives you a proper local database.
+
+We used exactly this pattern for a logistics driver app: proof-of-delivery photos and signatures queue on the phone, so a dead zone never loses a job.
+
+## 3. Build for the phone your users actually have
+
+It's easy to test on the latest iPhone and forget that a large share of your users are on entry-level Android devices with 2–3GB of RAM. The GSMA's 2025 connectivity report found that a basic internet-enabled phone costs around **87% of the average monthly income** for the poorest fifth of people in sub-Saharan Africa. People hold on to devices for a long time.
+
+That affects decisions all the way down:
+
+- **Keep JavaScript work small.** Low-end CPUs can take several times longer than a flagship to parse and run the same code. This shows up directly in Google's [Interaction to Next Paint](/blog/core-web-vitals-inp-speed-is-a-feature) metric.
+- **Support older Android versions** for longer than you'd like to. Check your analytics before dropping one.
+- **Watch memory.** Long lists should be virtualised; huge images should never be decoded at full size.
+- **Test on real devices.** Keep a drawer of cheap phones in the office. Emulators lie about performance.
+
+## 4. Use the channels people already have open
+
+For many Nigerian users, the most reliable "app" on their phone is WhatsApp, and the most reliable channel is still SMS. Rather than fight that, design around it:
+
+- Send booking confirmations and delivery updates over WhatsApp or SMS, with a lightweight link back to the full experience.
+- Offer **USSD** or a simple bank transfer alongside card payments — see our guide to [building payments in Nigeria](/blog/accepting-payments-in-nigeria).
+- Use OTP over SMS as a fallback when email isn't practical.
+
+When we redesigned a clinic booking flow, patients told us they wanted **fewer screens and reminders on WhatsApp**, not more features. Repeat bookings tripled.
+
+## 5. Measure what real users experience
+
+Lab tests on office Wi-Fi tell you very little. Collect **real-user monitoring** data — page load times, interaction delays, crash rates and failed requests — broken down by network type and device class. The gap between your best and worst users is usually where the biggest improvement is hiding.
+
+## The checklist
+
+<Checklist>
+
+- Weight budget set and enforced in CI
+- Images served in modern formats at display size
+- App shell and key data cached for offline use
+- Writes saved locally first, synced in the background
+- Every write idempotent, with retries and back-off
+- Sync status visible to the user
+- Tested on a real entry-level Android phone on throttled mobile data
+- WhatsApp/SMS used for notifications where it helps
+- Real-user monitoring split by device and network
+
+</Checklist>
+
+Building for constrained networks isn't a compromise. Every one of these practices makes the product faster and more reliable for users on fibre and flagship phones too. Design for the hardest conditions, and everyone gets a better product.
+
+<Sources>
+
+1. NCC data on broadband penetration (51.97%, December 2025), as reported by [The Guardian Nigeria](https://guardian.ng/?p=2778928) and [TechCabal](https://techcabal.com/2025/12/24/nigeria-50-percent-internet-penetration-broadband-target/); 2024 year-end figure (44.43%) via [AllAfrica](https://allafrica.com/stories/202601080471.html).
+2. NCC tariff adjustment and 1GB price analysis — [BusinessDay](https://businessday.ng/?p=949775); [ICIR](https://www.icirnigeria.org/airtime-data-costs-rise-as-ncc-approves-50-tariff-hike/).
+3. GSMA, [The State of Mobile Internet Connectivity 2025: Affordability of Internet-Enabled Handsets and Data](https://www.gsma.com/somic/wp-content/uploads/2025/11/The-State-of-Mobile-Internet-Connectivity-2025-Affordability-of-Internet-Enabled-Handsets-and-Data.pdf).
+4. GSMA, [The Mobile Economy Africa 2025](https://www.gsma.com/mobileeconomy/africa-2025).
+
+</Sources>

@@ -1,0 +1,119 @@
+<Callout tone="warn" title="Not legal advice">
+  This is an engineering team's practical reading of the rules, written to help you ask the right questions. For your
+  specific obligations, speak to a qualified data-protection lawyer or a licensed Data Protection Compliance
+  Organisation.
+</Callout>
+
+For years, data protection in Nigeria lived in a regulation — the NDPR of 2019 — that many companies treated as optional paperwork. That era is over.
+
+The **Nigeria Data Protection Act 2023 (NDPA)** put data protection on a statutory footing and created the Nigeria Data Protection Commission (NDPC). Then, in 2025, the Commission issued the **General Application and Implementation Directive (GAID)**, which took effect on **19 September 2025** and replaced the NDPR and its implementation framework. The GAID turns the Act's principles into specific, auditable obligations.
+
+If your product collects names, phone numbers, locations, health records or payment details from people in Nigeria, this applies to you — and that includes companies based outside Nigeria that target Nigerian users.
+
+## What's at stake
+
+The NDPA allows the Commission to impose penalties of **the higher of ₦10 million or 2% of annual gross revenue** from the previous financial year on data controllers and processors "of major importance", and the higher of ₦2 million or 2% for others. Beyond fines, a data breach costs customer trust that's hard to win back.
+
+<Stats
+  items={[
+    ["₦10M / 2%", "maximum penalty tier for controllers of major importance (whichever is higher)"],
+    ["19 Sep 2025", "date the GAID took effect, replacing the NDPR"],
+    ["72 hours", "to notify the Commission after becoming aware of a qualifying breach"],
+  ]}
+/>
+
+## Are you a "Data Controller of Major Importance"?
+
+The NDPA leaves it to the Commission to define who counts as a **Data Controller or Processor of Major Importance (DCPMI)**, based on factors like the number of people whose data you process and the sector you operate in. The GAID sorts DCPMIs into three tiers — **Ultra-High, Extra-High and Ordinary-High** — each with its own registration fees and filing obligations.
+
+In practice, if you're a bank, fintech, telco, health provider, insurer or a platform with a large Nigerian user base, assume you're in scope and confirm with an adviser. DCPMIs must, among other things:
+
+- **register** with the NDPC;
+- **appoint a Data Protection Officer**;
+- **conduct a data protection audit** and file annual **Compliance Audit Returns** (Ordinary-High entities have lighter filing requirements).
+
+<PostImage caption="Much of the GAID is governance, but a surprising amount of it lands in the product backlog." />
+
+## What this means for your product
+
+Most of the GAID is about governance — policies, officers, audits. But a surprising amount of it lands in the product backlog. Here's what we build into every system that handles personal data.
+
+### 1. Know what you collect, and why
+
+Every field you collect needs a **lawful basis** — consent, performance of a contract, a legal obligation, vital interests, public interest, or legitimate interests — and a purpose you can explain.
+
+In practice, that means a **data inventory**: a living document listing each piece of personal data, where it's stored, who can access it, how long it's kept and why. We create one during Discovery, before any database tables exist. It's far cheaper than reconstructing it during an audit.
+
+<Callout title="The easiest win">
+  Stop collecting what you don't use. If the date of birth field is "just in case", delete it. Data you don't hold can't
+  leak.
+</Callout>
+
+### 2. Consent that means something
+
+Where you rely on consent, it must be freely given, specific, informed and unambiguous — and as easy to withdraw as to give. That rules out pre-ticked boxes and consent buried in terms and conditions.
+
+- Separate consent for separate purposes (e.g. service updates vs. marketing).
+- Plain-language explanations at the moment of collection.
+- A **consent log** recording who agreed to what, when, and which version of the wording they saw.
+- A settings screen where users can withdraw consent at any time.
+
+### 3. Build data-subject rights into the admin panel
+
+People have the right to access their data, correct it, have it deleted, object to processing and, in some cases, take it elsewhere (portability). If fulfilling these requests means an engineer running SQL by hand, you'll struggle as volumes grow.
+
+We build **self-service or one-click admin tools** to export a user's data in a machine-readable format, correct records and run a proper deletion that also covers backups and third-party processors, with an audit trail.
+
+### 4. Security by default
+
+The NDPA requires "appropriate technical and organisational measures". For a modern product, the baseline should include:
+
+<Checklist>
+
+- Encryption in transit (TLS everywhere) and at rest
+- Role-based access control — staff see only the data their job needs
+- Audit logs for access to sensitive records
+- Secrets in a secrets manager, never in code
+- Multi-factor authentication for every admin account
+- Regular dependency updates and vulnerability scanning
+- Tested backups and a documented restore procedure
+
+</Checklist>
+
+### 5. Plan for breaches before they happen
+
+Where a breach is likely to put people's rights and freedoms at risk, controllers must notify the Commission within **72 hours** of becoming aware of it — and, where the risk is high, tell the affected people too. You can't meet a 72-hour deadline if it takes a week to work out what happened.
+
+That's an engineering problem: centralised logging, alerting on unusual access patterns and a written incident runbook naming who decides what, and who contacts whom.
+
+### 6. Watch where your data travels
+
+Cloud services, analytics tools, email providers and AI APIs often process data outside Nigeria. The NDPA restricts cross-border transfers unless the destination offers adequate protection or another legal basis applies — such as appropriate contractual safeguards or the data subject's consent.
+
+Keep a list of every third-party processor, what data each receives and where it's processed. Prefer vendors that sign data-processing agreements, and minimise what you send them.
+
+### 7. Do a DPIA for high-risk processing
+
+If you're building something likely to pose a high risk to people — large-scale health or financial data, tracking location, profiling or automated decisions — a **Data Protection Impact Assessment** should come _before_ you build. It's a structured way to find the risks and design them out, and it fits naturally into a Discovery Sprint.
+
+## Where to start
+
+If you're unsure where your product stands, start small:
+
+1. Write the data inventory.
+2. Remove any data you don't need.
+3. Fix consent and the privacy notice.
+4. Close the obvious security gaps (MFA, encryption, access control).
+5. Then talk to a DPCO or lawyer about registration, audits and filings.
+
+Compliance done well isn't a tax on the product. It produces cleaner data, simpler systems and customers who trust you with more.
+
+<Sources>
+
+1. Nigeria Data Protection Act 2023 — overview from [KPMG Nigeria](https://kpmg.com/ng/en/insights/2023/06/president-signs-the-nigerian-data-protection-bill--2023-into-law.html) and [Mondaq: notable provisions at a glance](https://www.mondaq.com/nigeria/privacy-protection/1433406/the-nigeria-data-protection-act-2023-notable-provisions-at-a-glance).
+2. KPMG, [Review of the NDPA General Application and Implementation Directive (GAID) 2025](https://assets.kpmg.com/content/dam/kpmg/ng/pdf/2025/05/Review%20of%20the%20NDPA%20General%20Application%20and%20Implementation%20Directive%20GAID%202025.pdf).
+3. Aluko & Oyebode, [Considerations on the updated registration of DCPMI](https://www.aluko-oyebode.com/wp-content/uploads/2025/04/Compliance-Analysis_Considerations-on-the-Updated-Registration-of-DCPMI-Aluko_Oyebode.pdf).
+4. Templars, [Navigating the enforcement framework under the Data Protection Act 2023](https://www.templars-law.com/app/uploads/2023/11/Navigating-the-Enforcement-Framework-under-the-Data-Protection-Act-2023.pdf).
+5. IAPP, [Nigeria's DPA moves towards improved regulatory enforcement](https://iapp.org/news/a/nigerias-dpa-moves-towards-improved-regulatory-enforcement).
+
+</Sources>

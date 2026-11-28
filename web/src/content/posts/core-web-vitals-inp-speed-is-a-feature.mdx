@@ -1,0 +1,73 @@
+Back in 2016, Google published a study of more than 10,000 mobile sites with a finding that's been quoted ever since: **53% of mobile visits are abandoned if a page takes longer than three seconds to load.** The exact number has been debated, but the lesson hasn't aged at all. Slow products lose people.
+
+Google measures this through **Core Web Vitals** — three metrics, collected from real Chrome users, that describe how your site feels to use. They feed into search ranking, and more importantly, they track closely with whether people stay.
+
+In March 2024, one of the three changed. **Interaction to Next Paint (INP)** officially replaced First Input Delay (FID). It's a much tougher test, and many sites that used to pass now don't.
+
+## The three numbers that matter
+
+Google judges each metric at the **75th percentile** of real visits — meaning three out of four of your users need a good experience, not just the ones on fast phones.
+
+| Metric                              | What it measures                                              | Good          | Poor       |
+| ----------------------------------- | ------------------------------------------------------------- | ------------- | ---------- |
+| **LCP** — Largest Contentful Paint  | How quickly the main content appears                          | 2.5s or less  | over 4s    |
+| **INP** — Interaction to Next Paint | How quickly the page responds to taps, clicks and key presses | 200ms or less | over 500ms |
+| **CLS** — Cumulative Layout Shift   | How much the layout jumps around while loading                | 0.1 or less   | over 0.25  |
+
+## Why INP is harder than FID
+
+FID only measured the delay before the browser _started_ handling your **first** interaction. Most sites passed easily.
+
+INP looks at **every** interaction during a visit — every tap on "Add to cart", every keystroke in a search box, every menu that opens — and measures the full time until the screen visibly updates. Your score is roughly your worst interaction. A page that loads fast but freezes for half a second whenever someone uses a filter will now fail.
+
+That makes INP the metric that best captures something users feel instantly: _"I tapped it, and nothing happened."_
+
+<Callout title="Why this matters more in Nigeria">
+  INP is mostly about how much work the phone's processor has to do. Entry-level Android phones — still the majority for
+  many Nigerian products — can be several times slower than a flagship at running JavaScript. The same code that feels
+  instant on a developer's laptop can fail INP badly in the field.
+</Callout>
+
+## What usually causes a poor INP
+
+- **Too much JavaScript.** Large bundles from frameworks, analytics, chat widgets and A/B testing tools all compete for the same processor.
+- **Long tasks.** Any piece of work that blocks the main thread for more than 50ms delays the next interaction.
+- **Expensive re-renders.** Updating a huge list or recalculating the whole page on every keystroke.
+- **Third-party scripts** you didn't write and can't easily control.
+
+## How we fix it
+
+**1. Ship less JavaScript.** The fastest code is code the browser never downloads. We render as much as possible on the server (React Server Components in Next.js make this the default) and only send JavaScript for the parts of the page that are genuinely interactive.
+
+**2. Break up long tasks.** Split heavy work into smaller chunks and yield back to the browser between them, so it can respond to the user in the gaps.
+
+**3. Respond first, compute later.** Update the UI immediately — show the button as pressed, open the menu — then do the expensive work. In React, `useTransition` marks updates as non-urgent so typing stays responsive.
+
+**4. Audit third-party scripts.** For every tag on the page, ask: who uses this data, and is it worth the cost? Load the rest after the page is interactive.
+
+**5. Virtualise long lists.** Only render the rows that are actually on screen.
+
+**For LCP and CLS:** serve correctly sized, modern-format images; preload the hero image and key fonts; and always reserve space for images, embeds and ads so nothing jumps.
+
+<PostImage caption="Lab scores on a laptop tell you little. Test on the phones your users actually own." />
+
+## Measure in the field, not just the lab
+
+Lighthouse scores on your laptop are a useful starting point, but Core Web Vitals are judged on **real-user data**. Check:
+
+- **PageSpeed Insights** or **Search Console** for your site's real-world Chrome UX Report data.
+- **Real-user monitoring** in your own analytics (the open-source `web-vitals` library makes this a few lines of code), broken down by device type so you can see how your slowest users experience the product.
+
+## Speed is a feature
+
+It's tempting to treat performance as a technical chore to tidy up after launch. We treat it as a product feature with a budget, tracked from the first sprint — because once a product is slow, making it fast means undoing decisions everywhere.
+
+Users rarely say "this site has a poor INP". They just leave.
+
+<Sources>
+
+1. Google / web.dev, [Interaction to Next Paint is officially a Core Web Vital](https://web.dev/blog/inp-cwv-launch) and [INP thresholds and definition](https://web.dev/articles/inp).
+2. Google / web.dev, [Web Vitals](https://web.dev/articles/vitals) — LCP, INP and CLS thresholds.
+3. Google, [The need for mobile speed](https://blog.google/products/admanager/the-need-for-mobile-speed/) (2016); see also [Think with Google](https://thinkwithgoogle.com/intl/en-gb/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks).
+
+</Sources>

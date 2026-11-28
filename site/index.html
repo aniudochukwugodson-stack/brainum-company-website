@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brainum — We blueprint and build software</title>
+<meta name="description" content="Brainum is a software studio in Port Harcourt, Nigeria. We design, engineer and ship custom software, mobile apps and cloud infrastructure for ambitious teams worldwide.">
+<meta property="og:title" content="Brainum — We blueprint and build software">
+<meta property="og:description" content="Custom software, mobile apps, product design and cloud engineering from Port Harcourt to the world.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0A0F1C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E4BFF'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' dominant-baseline='middle' font-family='Pacifico,cursive' font-size='40' fill='white'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   BRAINUM DESIGN TOKENS
+   ========================================================= */
+:root{
+  --ink:#0A0F1C;          /* primary text, dark surfaces */
+  --ink-2:#161D2E;
+  --ink-3:#2A3347;
+  --paper:#F6F7F9;        /* page background */
+  --white:#FFFFFF;
+  --line:#E2E5EB;
+  --line-2:#CDD2DB;
+  --muted:#5A6375;
+  --muted-2:#8790A1;
+  --blue:#1E4BFF;         /* Brainum Blue — the one accent */
+  --blue-600:#1638D9;
+  --blue-50:#EEF2FF;
+  --blue-100:#DCE4FF;
+  --bp:#0B1E4A;           /* blueprint blue */
+  --bp-2:#0F2860;
+  --signal:#C6F432;       /* sparing highlight */
+  --ok:#12B76A;
+  --warn:#F79009;
+
+  --font:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Geist Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
+  --logo:'Pacifico',cursive;
+
+  --r-sm:8px; --r:14px; --r-lg:22px;
+  --shadow:0 1px 2px rgba(10,15,28,.04),0 8px 24px -8px rgba(10,15,28,.10);
+  --shadow-lg:0 2px 4px rgba(10,15,28,.04),0 24px 60px -20px rgba(10,15,28,.25);
+  --max:1240px;
+  --gutter:clamp(16px,4vw,40px);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Type */
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:18px;height:1px;background:currentColor;opacity:.6}
+.eyebrow.on-dark{color:#9DB0E8}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.035em;line-height:1.02}
+.h2{font-size:clamp(34px,4.6vw,58px)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--muted);max-width:56ch}
+.mono{font-family:var(--mono)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .3s var(--ease),background .2s,box-shadow .3s,color .2s;white-space:nowrap}
+.btn svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn-primary{background:var(--blue);color:#fff;box-shadow:0 8px 24px -10px rgba(30,75,255,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-primary:hover{background:var(--blue-600);transform:translateY(-1px)}
+.btn-ghost{border:1px solid var(--line-2);background:var(--white)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-light{background:#fff;color:var(--ink)}
+.btn-light:hover{background:var(--blue-50)}
+.link-arrow{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:15px}
+.link-arrow svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.link-arrow:hover svg{transform:translateX(4px)}
+
+/* =========================================================
+   ANNOUNCEMENT + NAV
+   ========================================================= */
+.announce{background:var(--ink);color:#C9D2E6;font-size:13.5px;text-align:center;padding:9px var(--gutter)}
+.announce a{color:#fff;font-weight:500;display:inline-flex;gap:8px;align-items:center}
+.announce .dot{width:7px;height:7px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(198,244,50,.18);display:inline-block}
+
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.78);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.nav.scrolled{border-bottom-color:var(--line);background:rgba(246,247,249,.92)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--logo);font-size:30px;line-height:1;letter-spacing:0;color:var(--ink);padding-bottom:4px}
+.nav-links{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.nav-links a{display:block;padding:8px 14px;border-radius:999px;font-size:15px;color:var(--ink-3);transition:background .2s,color .2s}
+.nav-links a:hover{background:rgba(10,15,28,.05);color:var(--ink)}
+.nav-cta{display:flex;align-items:center;gap:10px}
+.nav-cta .btn{height:42px;padding:0 18px}
+.menu-btn{display:none;width:44px;height:44px;border-radius:12px;align-items:center;justify-content:center}
+.menu-btn span{display:block;width:20px;height:1.5px;background:var(--ink);position:relative;transition:transform .3s var(--ease),background .2s}
+.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:20px;height:1.5px;background:var(--ink);transition:transform .3s var(--ease)}
+.menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.mobile-menu{display:none}
+
+@media (max-width:900px){
+  .nav-links,.nav-cta .btn-ghost{display:none}
+  .menu-btn{display:inline-flex}
+  .nav-cta .btn-primary{display:none}
+  .mobile-menu{display:block;position:fixed;inset:72px 0 0 0;background:var(--paper);padding:24px var(--gutter);transform:translateY(-8px);opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease);z-index:49}
+  .mobile-menu.open{opacity:1;transform:none;pointer-events:auto}
+  .mobile-menu a{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);font-size:24px;font-weight:500;letter-spacing:-.02em}
+  .mobile-menu .btn{margin-top:28px;width:100%;justify-content:center;height:54px;font-size:16px}
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+.hero{position:relative;padding:clamp(56px,8vw,104px) 0 clamp(56px,7vw,96px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 30%,transparent 75%);opacity:.7;pointer-events:none}
+.hero-copy{position:relative;text-align:center;max-width:980px;margin:0 auto}
+.hero h1{font-size:clamp(44px,7.4vw,96px);margin:22px 0 22px}
+.hero h1 .accent{color:var(--blue);position:relative;white-space:nowrap}
+.hero h1 .accent svg{position:absolute;left:0;right:0;bottom:-.08em;width:100%;height:.22em;overflow:visible}
+.hero h1 .accent path{stroke:var(--blue);stroke-width:3;fill:none;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.4s .5s var(--ease) forwards;opacity:.45}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .lead{margin:0 auto;text-align:center}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.hero-meta{display:flex;justify-content:center;gap:clamp(16px,3vw,36px);flex-wrap:wrap;margin-top:30px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.hero-meta span{display:inline-flex;align-items:center;gap:8px}
+.hero-meta svg{width:14px;height:14px;color:var(--blue)}
+
+@media (max-width:520px){.hero h1{font-size:40px}.hero h1 .accent{white-space:normal}.hero .eyebrow::before{display:none}}
+/* Blueprint ↔ Build compare */
+.compare-wrap{position:relative;margin-top:clamp(48px,6vw,72px)}
+.compare-label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:12px;padding:0 4px}
+.compare-label b{color:var(--ink);font-weight:500}
+.compare{--pos:50%;position:relative;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--line);aspect-ratio:16/9.4;background:#fff;user-select:none;touch-action:pan-y}
+.compare .layer{position:absolute;inset:0}
+.layer-bp{background-color:var(--bp);background-image:linear-gradient(rgba(140,170,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,255,.13) 1px,transparent 1px),linear-gradient(rgba(140,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,255,.06) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare-handle{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;background:#fff;transform:translateX(-1px);box-shadow:0 0 0 1px rgba(10,15,28,.12);pointer-events:none;z-index:3}
+.compare-handle::before{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:var(--shadow-lg)}
+.compare-handle svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;z-index:1;color:var(--ink)}
+.compare input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:4;margin:0}
+.compare:has(input:focus-visible){outline:2px solid var(--blue);outline-offset:4px}
+
+/* The product UI inside the compare (built once, cloned into blueprint layer) */
+.ui{position:absolute;inset:0;display:grid;grid-template-columns:19% 1fr;font-size:clamp(7px,1.05vw,13px);color:var(--ink)}
+.ui-side{background:#0E1424;color:#AEB7CB;padding:1.6em 1.2em;display:flex;flex-direction:column;gap:.5em}
+.ui-brand{display:flex;align-items:center;gap:.6em;color:#fff;font-weight:600;margin-bottom:1.4em;font-size:1.1em}
+.ui-brand i{width:1.5em;height:1.5em;border-radius:.4em;background:var(--blue);display:block}
+.ui-nav{padding:.55em .8em;border-radius:.5em;display:flex;align-items:center;gap:.7em}
+.ui-nav i{width:.9em;height:.9em;border-radius:.25em;border:1.5px solid currentColor;display:block;opacity:.8}
+.ui-nav.on{background:rgba(255,255,255,.08);color:#fff}
+.ui-main{background:#F7F8FB;padding:1.6em 1.9em;display:flex;flex-direction:column;gap:1.2em;min-width:0}
+.ui-top{display:flex;justify-content:space-between;align-items:center}
+.ui-top h4{margin:0;font-size:1.45em;letter-spacing:-.02em;font-weight:600}
+.ui-top small{display:block;color:var(--muted);font-size:.85em;font-weight:400}
+.ui-pill{background:var(--blue);color:#fff;border-radius:999px;padding:.55em 1.1em;font-weight:500;font-size:.9em}
+.ui-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+.ui-card{background:#fff;border:1px solid #E7E9EF;border-radius:.8em;padding:1em 1.1em}
+.ui-card small{color:var(--muted);font-size:.85em}
+.ui-card b{display:block;font-size:1.75em;letter-spacing:-.03em;font-weight:600;margin-top:.15em}
+.ui-card em{font-style:normal;font-size:.8em;color:var(--ok);font-weight:500}
+.ui-row{display:grid;grid-template-columns:1.6fr 1fr;gap:1em;flex:1;min-height:0}
+.ui-chart{position:relative;display:flex;flex-direction:column}
+.ui-chart svg{flex:1;width:100%;height:auto;margin-top:.6em}
+.ui-list{display:flex;flex-direction:column;gap:.55em}
+.ui-li{display:flex;justify-content:space-between;align-items:center;font-size:.92em;padding:.45em 0;border-bottom:1px solid #EEF0F4}
+.ui-li:last-child{border:0}
+.ui-tag{font-size:.78em;padding:.25em .65em;border-radius:999px;font-weight:500}
+.t-ok{background:#E7F8EF;color:#0A7D48}.t-go{background:var(--blue-50);color:var(--blue)}.t-wait{background:#FFF4E5;color:#B54708}
+
+/* Blueprint overrides */
+.layer-bp .ui,.layer-bp .ui *{background:transparent!important;color:rgba(214,226,255,.82)!important;box-shadow:none!important;font-family:var(--mono)!important;letter-spacing:0!important}
+.layer-bp .ui-side,.layer-bp .ui-card,.layer-bp .ui-pill,.layer-bp .ui-brand i,.layer-bp .ui-nav,.layer-bp .ui-tag,.layer-bp .ui-top,.layer-bp .ui-li{outline:1px dashed rgba(170,195,255,.55);outline-offset:-1px;border-color:transparent!important}
+.layer-bp .ui-side{border-right:1px solid rgba(170,195,255,.5)}
+.layer-bp .ui-card b{font-weight:400!important}
+.layer-bp .ui svg path{stroke:rgba(214,226,255,.85)!important;fill:none!important;stroke-dasharray:4 4}
+.layer-bp .ui svg line{stroke:rgba(170,195,255,.25)!important}
+.bp-notes{position:absolute;inset:0;pointer-events:none;font-family:var(--mono);font-size:clamp(7px,.85vw,11px);color:var(--signal)}
+.bp-note{position:absolute;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.bp-note::before{content:"";width:6px;height:6px;border:1px solid var(--signal);border-radius:50%}
+.bp-dim{position:absolute;border-top:1px solid rgba(198,244,50,.7);height:0}
+.bp-dim::before,.bp-dim::after{content:"";position:absolute;top:-4px;width:1px;height:8px;background:rgba(198,244,50,.7)}
+.bp-dim::before{left:0}.bp-dim::after{right:0}
+.bp-dim span{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:clamp(7px,.8vw,10px);color:var(--signal)}
+@media (max-width:640px){.bp-notes{display:none}.compare{aspect-ratio:4/3.4}.compare-label{font-size:10.5px}}
+
+/* =========================================================
+   INDUSTRIES MARQUEE
+   ========================================================= */
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white);padding:22px 0;overflow:hidden}
+.strip-inner{display:flex;align-items:center;gap:28px}
+.strip-label{flex:none;font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding-left:var(--gutter)}
+.marquee{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:marquee 38s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-track span{font-size:19px;font-weight:500;color:var(--ink-3);letter-spacing:-.02em;display:inline-flex;align-items:center;gap:48px;white-space:nowrap}
+.marquee-track span::after{content:"";width:6px;height:6px;border-radius:2px;background:var(--blue);opacity:.5;transform:rotate(45deg)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (max-width:700px){.strip-label{display:none}}
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+section{scroll-margin-top:80px}
+.section{padding:clamp(80px,10vw,140px) 0}
+.sec-head{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.sec-head .h2{margin-top:18px}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr;gap:18px}}
+
+/* Services bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.svc{position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(24px,3vw,34px);display:flex;flex-direction:column;overflow:hidden;transition:border-color .3s,box-shadow .4s var(--ease),transform .4s var(--ease);min-height:420px}
+.svc:hover{border-color:var(--line-2);box-shadow:var(--shadow-lg);transform:translateY(-3px)}
+.svc.w4{grid-column:span 4}.svc.w2{grid-column:span 2}
+.svc-num{font-family:var(--mono);font-size:12px;color:var(--blue);display:flex;justify-content:space-between;align-items:center}
+.svc-num span{color:var(--muted-2)}
+.svc h3{font-size:clamp(24px,2.4vw,30px);margin:16px 0 10px}
+.svc p{color:var(--muted);margin:0 0 18px;max-width:46ch;font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.chip{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink-3)}
+.svc .link-arrow{margin-top:auto;color:var(--blue)}
+.svc-art{margin-top:auto;padding-top:18px}
+.svc.w4 .svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;height:100%}
+.svc.w4 .svc-grid > div:first-child{display:flex;flex-direction:column}
+@media (max-width:1000px){.svc.w4,.svc.w2{grid-column:span 6}.svc.w4 .svc-grid{grid-template-columns:1fr}.svc{min-height:0}}
+
+/* art: architecture schematic */
+.art-arch{background:var(--bp);border-radius:var(--r);height:100%;min-height:240px;position:relative;overflow:hidden;background-image:linear-gradient(rgba(140,170,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,255,.12) 1px,transparent 1px);background-size:24px 24px}
+.art-arch svg{position:absolute;inset:0;width:100%;height:100%}
+.art-arch .node rect{fill:rgba(30,75,255,.18);stroke:rgba(190,208,255,.8);stroke-width:1}
+.art-arch .node text{fill:#DCE6FF;font-family:var(--mono);font-size:10px}
+.art-arch .wire{stroke:rgba(190,208,255,.55);stroke-width:1;fill:none;stroke-dasharray:3 4;animation:flow 1.6s linear infinite}
+.art-arch .wire.hot{stroke:var(--signal);stroke-dasharray:3 4}
+@keyframes flow{to{stroke-dashoffset:-14}}
+
+/* art: phone */
+.art-phone{display:flex;justify-content:center;gap:12px;align-items:flex-end}
+.phone{width:46%;max-width:150px;aspect-ratio:9/19;border-radius:22px;background:var(--ink);padding:6px;box-shadow:var(--shadow)}
+.phone .scr{height:100%;border-radius:17px;background:#fff;padding:14px 10px;display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.phone .scr i{display:block;border-radius:6px;background:var(--paper)}
+.phone .scr .h{height:10px;width:60%;background:var(--ink)}
+.phone .scr .b{height:46px;background:linear-gradient(135deg,var(--blue),#6C8BFF)}
+.phone .scr .r{height:22px}
+.phone.back{transform:translateY(-18px) rotate(-4deg);opacity:.9}
+.phone.back .scr{background:var(--ink-2)}.phone.back .scr i{background:var(--ink-3)}.phone.back .scr .h{background:#fff}.phone.back .scr .b{background:linear-gradient(135deg,var(--signal),#7BD389)}
+
+/* art: design tokens */
+.art-design{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.art-design .sw{aspect-ratio:1;border-radius:10px;position:relative}
+.art-design .sw span{position:absolute;left:6px;bottom:5px;font-family:var(--mono);font-size:9px;color:rgba(255,255,255,.8)}
+.art-design .type{grid-column:span 4;display:flex;align-items:baseline;justify-content:space-between;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:4px}
+.art-design .type b{font-size:34px;letter-spacing:-.04em;font-weight:600}
+.art-design .type small{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+
+/* art: terminal */
+.art-term{background:var(--ink);border-radius:var(--r);padding:16px 18px;font-family:var(--mono);font-size:12.5px;color:#A9B4CC;height:100%;min-height:240px;line-height:1.85}
+.art-term .bar{display:flex;gap:6px;margin-bottom:12px}
+.art-term .bar i{width:9px;height:9px;border-radius:50%;background:#2B3346}
+.art-term .ok{color:var(--signal)}.art-term .c{color:#6C8BFF}.art-term .dim{color:#5C6680}
+.art-term .line{opacity:0;transform:translateY(4px);transition:opacity .4s,transform .4s}
+.art-term.play .line{opacity:1;transform:none}
+.art-term .cursor{display:inline-block;width:7px;height:14px;background:var(--signal);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Discovery card */
+.svc.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.svc.dark p{color:#A9B4CC}
+.svc.dark .svc-num{color:var(--signal)}
+.svc.dark .link-arrow{color:#fff}
+
+/* =========================================================
+   WORK
+   ========================================================= */
+.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.case{grid-column:span 6;display:flex;flex-direction:column;gap:18px}
+.case.big{grid-column:span 12}
+.case-cover{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:16/10;transition:transform .6s var(--ease)}
+.case.big .case-cover{aspect-ratio:21/9}
+.case:hover .case-cover{transform:scale(.99)}
+.case-cover .shot{position:absolute;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);transition:transform .8s var(--ease)}
+.case:hover .case-cover .shot{transform:translateY(-8px)}
+.case-meta{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.case-meta h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em}
+.case-meta p{margin:6px 0 0;color:var(--muted);max-width:52ch;font-size:15.5px}
+.case-stat{text-align:right;flex:none}
+.case-stat b{display:block;font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;font-weight:600;color:var(--blue);line-height:1}
+.case-stat small{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.case-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+@media (max-width:860px){.case{grid-column:span 12}.case.big .case-cover{aspect-ratio:16/10}}
+
+/* covers */
+.cv-fleet{background:radial-gradient(120% 120% at 100% 0%,#2E5BFF 0%,#0B1E4A 55%,#070D22 100%)}
+.cv-kora{background:radial-gradient(120% 120% at 0% 100%,#D9F99D 0%,#EAF7E1 40%,#F5F7F2 100%)}
+.cv-ledger{background:radial-gradient(120% 120% at 100% 100%,#FFD9A8 0%,#FFF1DE 45%,#FBF7F1 100%)}
+.mini{background:#fff;border-radius:12px;overflow:hidden;font-size:10px;color:var(--ink)}
+.mini-top{height:26px;border-bottom:1px solid #EEF0F4;display:flex;align-items:center;gap:5px;padding:0 10px}
+.mini-top i{width:7px;height:7px;border-radius:50%;background:#E3E6EC}
+.mini-body{padding:14px;display:grid;gap:10px}
+.mini-row{display:flex;gap:10px}
+.mini-row > div{flex:1;border:1px solid #EEF0F4;border-radius:8px;padding:10px}
+.mini-row b{display:block;font-size:18px;letter-spacing:-.03em}
+.mini-row small{color:var(--muted);font-family:var(--mono);font-size:9px}
+.mini-bars{display:flex;align-items:flex-end;gap:6px;height:90px;border:1px solid #EEF0F4;border-radius:8px;padding:10px}
+.mini-bars i{flex:1;border-radius:3px 3px 0 0;background:var(--blue-100)}
+.mini-bars i.hi{background:var(--blue)}
+
+/* =========================================================
+   PROCESS (dark blueprint)
+   ========================================================= */
+.process{background:var(--bp);color:#fff;position:relative;overflow:hidden}
+.process::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(140,170,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(140,170,255,.10) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.process .wrap{position:relative}
+.process .lead{color:#AFC0EC}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;border-top:1px solid rgba(170,195,255,.25)}
+.step{padding:34px 28px 10px 0;position:relative}
+.step + .step{padding-left:28px;border-left:1px solid rgba(170,195,255,.14)}
+.step::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bp);border:2px solid var(--signal)}
+.step + .step::before{left:28px}
+.step .when{font-family:var(--mono);font-size:12px;color:var(--signal)}
+.step h3{font-size:24px;margin:14px 0 10px;letter-spacing:-.025em}
+.step p{color:#AFC0EC;font-size:15px;margin:0 0 20px}
+.step .gets{font-family:var(--mono);font-size:11.5px;color:#7F93C8;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.step ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.step li{font-size:14.5px;color:#E2E9FF;display:flex;gap:10px;align-items:flex-start}
+.step li::before{content:"";flex:none;width:12px;height:12px;margin-top:5px;border:1px solid rgba(198,244,50,.8);border-radius:3px;background:linear-gradient(135deg,transparent 45%,rgba(198,244,50,.9) 45% 55%,transparent 55%)}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr;border-top:0}.step,.step + .step{padding:30px 22px 26px;border:0;border-top:1px solid rgba(170,195,255,.25)}.step::before,.step + .step::before{left:22px}}
+@media (max-width:620px){.steps{grid-template-columns:1fr}}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(64px,8vw,100px);border:1px solid rgba(170,195,255,.22);border-radius:var(--r-lg);overflow:hidden}
+.stat{padding:30px 28px;border-left:1px solid rgba(170,195,255,.22)}
+.stat:first-child{border-left:0}
+.stat b{display:block;font-size:clamp(38px,4.4vw,56px);letter-spacing:-.045em;font-weight:600;line-height:1}
+.stat small{display:block;margin-top:10px;color:#AFC0EC;font-size:14.5px}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0}.stat:nth-child(n+3){border-top:1px solid rgba(170,195,255,.22)}}
+
+/* =========================================================
+   STACK (spec sheet)
+   ========================================================= */
+.spec{background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.spec-head{display:flex;justify-content:space-between;padding:14px 24px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--paper)}
+.spec-row{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid var(--line);transition:background .2s}
+.spec-row:last-child{border-bottom:0}
+.spec-row:hover{background:#FBFCFE}
+.spec-row dt{padding:22px 24px;font-family:var(--mono);font-size:13px;color:var(--muted);display:flex;gap:12px;align-items:center}
+.spec-row dt span{color:var(--blue)}
+.spec-row dd{margin:0;padding:16px 24px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tech{font-size:15px;font-weight:500;padding:7px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);transition:border-color .2s,color .2s}
+.tech:hover{border-color:var(--blue);color:var(--blue)}
+@media (max-width:700px){.spec-row{grid-template-columns:1fr}.spec-row dt{padding:18px 20px 0}.spec-row dd{padding:12px 20px 20px}}
+
+/* =========================================================
+   TESTIMONIAL
+   ========================================================= */
+.quote{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,72px);align-items:start;padding-top:clamp(40px,5vw,60px);border-top:1px solid var(--line)}
+.quote-mark{font-family:var(--logo);font-size:clamp(90px,12vw,160px);line-height:.7;color:var(--blue)}
+.quote blockquote{margin:0;font-size:clamp(24px,3vw,40px);line-height:1.22;letter-spacing:-.03em;font-weight:500}
+.quote blockquote em{font-style:normal;color:var(--blue)}
+.quote-by{display:flex;align-items:center;gap:14px;margin-top:30px}
+.avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#7C95FF);display:grid;place-items:center;color:#fff;font-weight:600}
+.quote-by b{display:block;font-weight:600}
+.quote-by small{color:var(--muted);font-size:14px}
+@media (max-width:700px){.quote{grid-template-columns:1fr}.quote-mark{height:50px}}
+
+/* =========================================================
+   BRIEF BUILDER CTA
+   ========================================================= */
+.builder{background:var(--ink);color:#fff;border-radius:clamp(22px,3vw,34px);padding:clamp(36px,6vw,80px);position:relative;overflow:hidden}
+.builder::before{content:"";position:absolute;width:620px;height:620px;right:-200px;top:-260px;background:radial-gradient(circle,rgba(30,75,255,.55),transparent 65%);pointer-events:none}
+.builder::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+.builder > *{position:relative;z-index:1}
+.sentence{font-size:clamp(26px,4vw,52px);line-height:1.35;letter-spacing:-.035em;font-weight:500;margin:26px 0 40px;max-width:22ch}
+.sentence{max-width:none}
+.pick{position:relative;display:inline-block}
+.pick select{appearance:none;-webkit-appearance:none;font:inherit;letter-spacing:inherit;color:var(--signal);background:transparent;border:0;border-bottom:2px dashed rgba(198,244,50,.55);padding:0 1.05em 0 .05em;cursor:pointer;border-radius:0;transition:border-color .2s,background .2s}
+.pick select:hover{border-bottom-color:var(--signal);background:rgba(198,244,50,.06)}
+.pick select option{color:var(--ink);background:#fff;font-size:16px;letter-spacing:0}
+.pick::after{content:"";position:absolute;right:.2em;top:50%;width:.32em;height:.32em;border-right:2px solid var(--signal);border-bottom:2px solid var(--signal);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.builder-foot{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
+.builder-foot small{color:#8E9AB6;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.builder-foot small svg{width:16px;height:16px;color:var(--signal)}
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px)}
+.faq-grid .lead{margin-top:18px}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;font-size:clamp(17px,1.6vw,20px);font-weight:500;letter-spacing:-.015em}
+summary::-webkit-details-marker{display:none}
+summary .pm{flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);position:relative;transition:transform .3s var(--ease),background .2s,border-color .2s}
+summary .pm::before,summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+summary .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s var(--ease)}
+details[open] summary .pm{background:var(--blue);border-color:var(--blue)}
+details[open] summary .pm::before,details[open] summary .pm::after{background:#fff}
+details[open] summary .pm::after{transform:translate(-50%,-50%) rotate(0)}
+details p{margin:0 0 24px;color:var(--muted);max-width:62ch}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer{background:var(--ink);color:#A9B4CC;padding-top:clamp(64px,8vw,96px);overflow:hidden}
+.foot-top{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:40px}
+.foot-top h4{margin:0 0 16px;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#6E7A96}
+.foot-top ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.foot-top a:hover{color:#fff}
+.foot-brand p{max-width:34ch;margin:16px 0 22px}
+.foot-brand .logo{color:#fff}
+.news{display:flex;background:var(--ink-2);border:1px solid var(--ink-3);border-radius:999px;padding:5px;max-width:380px}
+.news input{flex:1;min-width:0;background:transparent;border:0;color:#fff;padding:0 16px;font:inherit;font-size:15px}
+.news input::placeholder{color:#6E7A96}
+.news input:focus{outline:none}
+.news button{height:40px;padding:0 18px;border-radius:999px;background:var(--blue);color:#fff;font-weight:500;font-size:14px}
+.travel-link{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 14px;border:1px solid var(--ink-3);border-radius:999px;font-size:14px;color:#D5DDF0}
+.travel-link:hover{border-color:#5E6B88}
+.foot-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 0;margin-top:56px;border-top:1px solid var(--ink-3);font-size:13.5px}
+.foot-bottom div{display:flex;gap:20px;flex-wrap:wrap}
+.foot-word{font-family:var(--logo);font-size:clamp(110px,24vw,340px);line-height:.95;text-align:center;color:transparent;-webkit-text-stroke:1px #2A3347;margin-bottom:-.18em;user-select:none;letter-spacing:0}
+.socials{display:flex;gap:8px;margin-top:22px}
+.socials a{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink-3);display:grid;place-items:center;transition:border-color .2s,color .2s}
+.socials a:hover{border-color:#fff;color:#fff}
+.socials svg{width:16px;height:16px}
+@media (max-width:900px){.foot-top{grid-template-columns:1fr 1fr}.foot-brand{grid-column:span 2}}
+@media (max-width:520px){.foot-top{grid-template-columns:1fr}.foot-brand{grid-column:auto}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .accent path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ANNOUNCEMENT ============ -->
+<div class="announce">
+  <a href="#start"><span class="dot" aria-hidden="true"></span> Now booking new projects for Q1 2027 <span aria-hidden="true">→</span></a>
+</div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="logo" aria-label="Brainum home">Brainum</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#insights">Insights</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost">Contact</a>
+      <a href="#start" class="btn btn-primary">Start a project
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work">Work <span aria-hidden="true">→</span></a>
+  <a href="#services">Services <span aria-hidden="true">→</span></a>
+  <a href="#process">Process <span aria-hidden="true">→</span></a>
+  <a href="#about">About <span aria-hidden="true">→</span></a>
+  <a href="#insights">Insights <span aria-hidden="true">→</span></a>
+  <a href="#contact">Contact <span aria-hidden="true">→</span></a>
+  <a href="#start" class="btn btn-primary">Start a project</a>
+</div>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow reveal">Software studio · Port Harcourt → Worldwide</span>
+      <h1 class="reveal d1">We blueprint and build software that <span class="accent">runs your business.<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14 C 90 4, 210 4, 396 12"/></svg></span></h1>
+      <p class="lead reveal d2">Brainum is a team of engineers and designers who turn complex operations into fast, dependable products — web platforms, mobile apps and the cloud they run on.</p>
+      <div class="hero-actions reveal d3">
+        <a href="#start" class="btn btn-primary">Start a project
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="#work" class="btn btn-ghost">See our work</a>
+      </div>
+      <div class="hero-meta reveal d3">
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Fixed-scope or dedicated team</span>
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>You own 100% of the code</span>
+        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Reply within 24 hours</span>
+      </div>
+    </div>
+
+    <!-- Signature element: drag between the blueprint and the finished build -->
+    <div class="compare-wrap reveal d2">
+      <div class="compare-label"><span>← <b>Blueprint</b> · what we plan</span><span>what we ship · <b>Build</b> →</span></div>
+      <div class="compare" id="compare">
+        <div class="layer layer-build">
+          <div class="ui" id="ui">
+            <aside class="ui-side">
+              <div class="ui-brand"><i></i>Fleetline</div>
+              <div class="ui-nav on"><i></i>Overview</div>
+              <div class="ui-nav"><i></i>Shipments</div>
+              <div class="ui-nav"><i></i>Drivers</div>
+              <div class="ui-nav"><i></i>Routes</div>
+              <div class="ui-nav"><i></i>Billing</div>
+            </aside>
+            <div class="ui-main">
+              <div class="ui-top"><h4>Operations<small>Today · Lagos & Port Harcourt hubs</small></h4><span class="ui-pill">+ New shipment</span></div>
+              <div class="ui-kpis">
+                <div class="ui-card"><small>Deliveries today</small><b>1,284</b><em>▲ 12.4%</em></div>
+                <div class="ui-card"><small>On-time rate</small><b>97.2%</b><em>▲ 3.1 pts</em></div>
+                <div class="ui-card"><small>Active drivers</small><b>86</b><em>▲ 9 online</em></div>
+              </div>
+              <div class="ui-row">
+                <div class="ui-card ui-chart"><small>Weekly volume</small>
+                  <svg viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true">
+                    <line x1="0" y1="27" x2="300" y2="27" stroke="#EEF0F4"/><line x1="0" y1="55" x2="300" y2="55" stroke="#EEF0F4"/><line x1="0" y1="83" x2="300" y2="83" stroke="#EEF0F4"/>
+                    <path d="M0 88 C 30 80, 50 84, 75 70 S 120 60, 150 52 S 200 58, 225 36 S 270 22, 300 18 L300 110 L0 110Z" fill="rgba(30,75,255,.10)" stroke="none"/>
+                    <path d="M0 88 C 30 80, 50 84, 75 70 S 120 60, 150 52 S 200 58, 225 36 S 270 22, 300 18" fill="none" stroke="#1E4BFF" stroke-width="2.2" vector-effect="non-scaling-stroke"/>
+                  </svg>
+                </div>
+                <div class="ui-card ui-list"><small>Live shipments</small>
+                  <div class="ui-li">FL-20931 <span class="ui-tag t-ok">Delivered</span></div>
+                  <div class="ui-li">FL-20932 <span class="ui-tag t-go">In transit</span></div>
+                  <div class="ui-li">FL-20933 <span class="ui-tag t-go">In transit</span></div>
+                  <div class="ui-li">FL-20934 <span class="ui-tag t-wait">Pickup</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="layer layer-bp" id="bpLayer" aria-hidden="true">
+          <!-- UI is cloned here by JS and restyled as a blueprint -->
+          <div class="bp-notes">
+            <div class="bp-dim" style="left:0;width:19%;top:93%"><span>240px</span></div>
+            <div class="bp-note" style="left:50%;top:3.5%">kpi.card × 3 — live via websocket</div>
+            <div class="bp-note" style="left:21%;top:58%">chart: 7-day rolling volume</div>
+            <div class="bp-note" style="left:2%;top:78%">nav: role-based</div>
+            <div class="bp-note" style="left:66%;top:92%">status: event-sourced</div>
+          </div>
+        </div>
+        <div class="compare-handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div>
+        <label class="sr-only" for="compareRange">Slide to compare the blueprint with the finished product</label>
+        <input type="range" id="compareRange" min="0" max="100" value="50">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES ============ -->
+<div class="strip" aria-label="Industries we build for">
+  <div class="strip-inner">
+    <span class="strip-label">We build for</span>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>Fintech</span><span>Logistics</span><span>Healthtech</span><span>Oil &amp; Gas</span><span>Real Estate</span><span>Edtech</span><span>Retail &amp; Commerce</span><span>Public Sector</span><span>Startups</span>
+        <span aria-hidden="true">Fintech</span><span aria-hidden="true">Logistics</span><span aria-hidden="true">Healthtech</span><span aria-hidden="true">Oil &amp; Gas</span><span aria-hidden="true">Real Estate</span><span aria-hidden="true">Edtech</span><span aria-hidden="true">Retail &amp; Commerce</span><span aria-hidden="true">Public Sector</span><span aria-hidden="true">Startups</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SERVICES ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">What we do</span>
+        <h2 class="h2 reveal d1">One studio, from first sketch to production.</h2>
+      </div>
+      <p class="lead reveal d2">Strategy, design, engineering and infrastructure under one roof — so nothing gets lost between handoffs, and one team is accountable for the result.</p>
+    </div>
+
+    <div class="bento">
+      <!-- 01 -->
+      <article class="svc w4 reveal">
+        <div class="svc-grid">
+          <div>
+            <div class="svc-num">01 <span>/ Custom Software</span></div>
+            <h3>Custom software &amp; web platforms</h3>
+            <p>Internal tools, customer portals and SaaS products engineered around how your business actually works — secure, scalable and easy to change.</p>
+            <div class="chips"><span class="chip">Web apps</span><span class="chip">Portals &amp; dashboards</span><span class="chip">APIs &amp; integrations</span><span class="chip">Legacy modernisation</span></div>
+            <a href="#" class="link-arrow">Explore custom software <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="art-arch" aria-hidden="true">
+            <svg viewBox="0 0 320 260" preserveAspectRatio="xMidYMid meet">
+              <path class="wire" d="M70 60 V 120 H 160"/>
+              <path class="wire hot" d="M250 60 V 120 H 160"/>
+              <path class="wire" d="M160 145 V 190"/>
+              <path class="wire hot" d="M160 190 H 70 V 205"/>
+              <path class="wire" d="M160 190 H 250 V 205"/>
+              <g class="node"><rect x="20" y="35" width="100" height="30" rx="6"/><text x="32" y="54">web.client</text></g>
+              <g class="node"><rect x="200" y="35" width="100" height="30" rx="6"/><text x="211" y="54">mobile.app</text></g>
+              <g class="node"><rect x="110" y="110" width="100" height="34" rx="6"/><text x="128" y="131">api.gateway</text></g>
+              <g class="node"><rect x="20" y="205" width="100" height="30" rx="6"/><text x="40" y="224">postgres</text></g>
+              <g class="node"><rect x="200" y="205" width="100" height="30" rx="6"/><text x="214" y="224">queue.jobs</text></g>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="svc w2 reveal d1">
+        <div class="svc-num">02 <span>/ Mobile</span></div>
+        <h3>Mobile apps</h3>
+        <p>iOS and Android apps people keep opening — fast, offline-ready and built for real network conditions.</p>
+        <div class="chips"><span class="chip">iOS</span><span class="chip">Android</span><span class="chip">React Native</span><span class="chip">Flutter</span></div>
+        <div class="svc-art art-phone" aria-hidden="true">
+          <div class="phone back"><div class="scr"><i class="h"></i><i class="b"></i><i class="r"></i><i class="r"></i></div></div>
+          <div class="phone"><div class="scr"><i class="h"></i><i class="b"></i><i class="r"></i><i class="r"></i><i class="r"></i></div></div>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="svc w2 reveal">
+        <div class="svc-num">03 <span>/ Design</span></div>
+        <h3>Product &amp; UX design</h3>
+        <p>Research, flows and interfaces — delivered as a design system your team can keep building on.</p>
+        <div class="chips"><span class="chip">UX research</span><span class="chip">UI design</span><span class="chip">Design systems</span><span class="chip">Prototyping</span></div>
+        <div class="svc-art art-design" aria-hidden="true">
+          <div class="sw" style="background:#0A0F1C"><span>ink</span></div>
+          <div class="sw" style="background:#1E4BFF"><span>blue</span></div>
+          <div class="sw" style="background:#0B1E4A"><span>bp</span></div>
+          <div class="sw" style="background:#C6F432"><span style="color:#0A0F1C">signal</span></div>
+          <div class="type"><b>Aa</b><small>Geist · 600 · −3.5%</small></div>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="svc w4 reveal d1">
+        <div class="svc-grid">
+          <div>
+            <div class="svc-num">04 <span>/ Cloud &amp; DevOps</span></div>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>Infrastructure that scales with you, automated pipelines that ship safely every day, and monitoring that catches problems before your customers do.</p>
+            <div class="chips"><span class="chip">AWS &amp; GCP</span><span class="chip">CI/CD</span><span class="chip">Kubernetes</span><span class="chip">Observability</span><span class="chip">Cost optimisation</span></div>
+            <a href="#" class="link-arrow">Explore cloud &amp; DevOps <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          </div>
+          <div class="art-term" id="term" aria-hidden="true">
+            <div class="bar"><i></i><i></i><i></i></div>
+            <div class="line"><span class="dim">$</span> git push origin main</div>
+            <div class="line" style="transition-delay:.3s"><span class="c">●</span> build &nbsp;&nbsp;&nbsp;<span class="dim">…</span> <span class="ok">passed</span> <span class="dim">42s</span></div>
+            <div class="line" style="transition-delay:.6s"><span class="c">●</span> tests &nbsp;&nbsp;&nbsp;<span class="dim">…</span> <span class="ok">318 passed</span></div>
+            <div class="line" style="transition-delay:.9s"><span class="c">●</span> security <span class="dim">…</span> <span class="ok">0 issues</span></div>
+            <div class="line" style="transition-delay:1.2s"><span class="c">●</span> deploy &nbsp;&nbsp;<span class="dim">…</span> eu-west-1, af-south-1</div>
+            <div class="line" style="transition-delay:1.5s"><span class="ok">✓ live</span> in 2m 51s · zero downtime <span class="cursor"></span></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Discovery -->
+      <article class="svc dark w2 reveal" style="grid-column:span 6;min-height:0">
+        <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+          <div>
+            <div class="svc-num">00 / Not sure where to start?</div>
+            <h3 style="margin-bottom:6px">Begin with a two-week Discovery Sprint.</h3>
+            <p style="margin:0">We map the problem, scope the solution and hand you a clear plan, timeline and cost — whether or not you build with us.</p>
+          </div>
+          <a href="#start" class="btn btn-light">Book a discovery call <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORK ============ -->
+<!-- PLACEHOLDER: replace these three sample projects with real case studies, numbers and permission from clients. -->
+<section class="section" id="work" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Selected work</span>
+        <h2 class="h2 reveal d1">Products in the hands of real users.</h2>
+      </div>
+      <div class="reveal d2" style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <p class="lead" style="margin:0">A few things we've designed, built and still help run. Every project has a number we were hired to move.</p>
+        <a href="#" class="link-arrow">View all case studies <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+
+    <div class="work-grid">
+      <a href="#" class="case big reveal">
+        <div class="case-cover cv-fleet">
+          <div class="shot mini" style="left:7%;top:16%;width:52%">
+            <div class="mini-top"><i></i><i></i><i></i></div>
+            <div class="mini-body">
+              <div class="mini-row"><div><small>DELIVERIES</small><b>1,284</b></div><div><small>ON-TIME</small><b>97.2%</b></div><div><small>DRIVERS</small><b>86</b></div></div>
+              <div class="mini-bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i class="hi" style="height:88%"></i><i style="height:76%"></i></div>
+            </div>
+          </div>
+          <div class="shot" style="right:9%;top:12%;width:17%;aspect-ratio:9/19;background:var(--ink);border-radius:20px;padding:5px">
+            <div style="height:100%;border-radius:16px;background:#fff;padding:10px 8px;display:flex;flex-direction:column;gap:6px">
+              <i style="display:block;height:8px;width:55%;border-radius:4px;background:var(--ink)"></i>
+              <i style="display:block;flex:1;border-radius:8px;background:repeating-linear-gradient(45deg,#E8EEFF 0 6px,#F3F6FF 6px 12px)"></i>
+              <i style="display:block;height:26px;border-radius:8px;background:var(--blue)"></i>
+            </div>
+          </div>
+        </div>
+        <div class="case-meta">
+          <div>
+            <h3>Fleetline — logistics operations platform</h3>
+            <p>Replaced spreadsheets and phone calls with a live dispatch system and driver app across two hubs.</p>
+            <div class="case-tags"><span class="chip">Logistics</span><span class="chip">Web platform</span><span class="chip">Mobile</span><span class="chip">Cloud</span></div>
+          </div>
+          <div class="case-stat"><b>−38%</b><small>late deliveries</small></div>
+        </div>
+      </a>
+
+      <a href="#" class="case reveal">
+        <div class="case-cover cv-kora">
+          <div class="shot" style="left:50%;top:12%;transform:translateX(-50%);width:30%;aspect-ratio:9/19;background:var(--ink);border-radius:24px;padding:6px">
+            <div style="height:100%;border-radius:19px;background:#fff;padding:14px 10px;display:flex;flex-direction:column;gap:8px">
+              <i style="display:block;height:9px;width:50%;border-radius:4px;background:var(--ink)"></i>
+              <i style="display:block;height:60px;border-radius:10px;background:linear-gradient(135deg,#16A34A,#84CC16)"></i>
+              <i style="display:block;height:20px;border-radius:8px;background:#F1F5EE"></i>
+              <i style="display:block;height:20px;border-radius:8px;background:#F1F5EE"></i>
+              <i style="display:block;height:20px;border-radius:8px;background:#F1F5EE"></i>
+            </div>
+          </div>
+        </div>
+        <div class="case-meta">
+          <div>
+            <h3>Kora Health</h3>
+            <p>Patient booking and follow-up app for a network of clinics.</p>
+            <div class="case-tags"><span class="chip">Healthtech</span><span class="chip">Mobile</span><span class="chip">UX</span></div>
+          </div>
+          <div class="case-stat"><b>3.2×</b><small>repeat bookings</small></div>
+        </div>
+      </a>
+
+      <a href="#" class="case reveal d1">
+        <div class="case-cover cv-ledger">
+          <div class="shot mini" style="left:10%;top:16%;width:80%">
+            <div class="mini-top"><i></i><i></i><i></i></div>
+            <div class="mini-body">
+              <div class="mini-row"><div><small>COLLECTED</small><b>₦48.6M</b></div><div><small>OVERDUE</small><b>₦2.1M</b></div></div>
+              <div class="mini-bars" style="height:70px"><i style="height:30%;background:#FFE2BF"></i><i style="height:45%;background:#FFE2BF"></i><i style="height:52%;background:#FFE2BF"></i><i style="height:66%;background:#FFE2BF"></i><i style="height:80%;background:#F79009"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-meta">
+          <div>
+            <h3>Ledgerly</h3>
+            <p>Invoicing and collections for SMEs, with bank and payment-gateway integrations.</p>
+            <div class="case-tags"><span class="chip">Fintech</span><span class="chip">SaaS</span><span class="chip">Integrations</span></div>
+          </div>
+          <div class="case-stat"><b>11 days</b><small>faster payments</small></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="section process" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow on-dark reveal">How we work</span>
+        <h2 class="h2 reveal d1">A blueprint before a single line of code.</h2>
+      </div>
+      <p class="lead reveal d2">Four clear phases, a fixed point of contact, and something real in your hands at the end of every one. No black boxes.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <span class="when">01 · Week 1–2</span>
+        <h3>Discover</h3>
+        <p>Workshops with your team and users to understand the problem, the constraints and what success looks like.</p>
+        <div class="gets">You get</div>
+        <ul><li>Product brief &amp; scope</li><li>Timeline and fixed estimate</li></ul>
+      </div>
+      <div class="step reveal d1">
+        <span class="when">02 · Week 2–5</span>
+        <h3>Design</h3>
+        <p>User flows, interface design and a clickable prototype — tested with real users before we build.</p>
+        <div class="gets">You get</div>
+        <ul><li>Clickable prototype</li><li>Design system</li></ul>
+      </div>
+      <div class="step reveal d2">
+        <span class="when">03 · Week 5–14</span>
+        <h3>Build</h3>
+        <p>Two-week sprints with a live demo at the end of each one. You see progress, not status reports.</p>
+        <div class="gets">You get</div>
+        <ul><li>Working software every sprint</li><li>Staging environment</li></ul>
+      </div>
+      <div class="step reveal d3">
+        <span class="when">04 · Launch → ongoing</span>
+        <h3>Launch &amp; grow</h3>
+        <p>Production launch, monitoring and a support plan that keeps your product fast, secure and improving.</p>
+        <div class="gets">You get</div>
+        <ul><li>Full code &amp; documentation</li><li>SLA-backed support</li></ul>
+      </div>
+    </div>
+
+    <!-- PLACEHOLDER: replace with Brainum's real numbers -->
+    <div class="stats reveal">
+      <div class="stat"><b data-count="40" data-suffix="+">40+</b><small>Products shipped</small></div>
+      <div class="stat"><b data-count="6" data-suffix=" yrs">6 yrs</b><small>Building software</small></div>
+      <div class="stat"><b>99.9%</b><small>Uptime on platforms we run</small></div>
+      <div class="stat"><b>&lt;24h</b><small>Average reply time</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow reveal">Tech specification</span>
+        <h2 class="h2 reveal d1">Proven tools, chosen for the job.</h2>
+      </div>
+      <p class="lead reveal d2">We're not loyal to frameworks — we're loyal to outcomes. This is what we reach for most, and why it's easy for your team to take over.</p>
+    </div>
+    <dl class="spec reveal">
+      <div class="spec-head"><span>BRAINUM / STACK.SPEC</span><span>REV 2026.11</span></div>
+      <div class="spec-row"><dt><span>01</span>Frontend</dt><dd><span class="tech">React</span><span class="tech">Next.js</span><span class="tech">TypeScript</span><span class="tech">Vue</span><span class="tech">Tailwind CSS</span></dd></div>
+      <div class="spec-row"><dt><span>02</span>Mobile</dt><dd><span class="tech">React Native</span><span class="tech">Flutter</span><span class="tech">Swift</span><span class="tech">Kotlin</span></dd></div>
+      <div class="spec-row"><dt><span>03</span>Backend</dt><dd><span class="tech">Node.js</span><span class="tech">Python</span><span class="tech">Go</span><span class="tech">Java</span><span class="tech">GraphQL</span></dd></div>
+      <div class="spec-row"><dt><span>04</span>Data</dt><dd><span class="tech">PostgreSQL</span><span class="tech">MongoDB</span><span class="tech">Redis</span><span class="tech">BigQuery</span></dd></div>
+      <div class="spec-row"><dt><span>05</span>Cloud &amp; DevOps</dt><dd><span class="tech">AWS</span><span class="tech">Google Cloud</span><span class="tech">Docker</span><span class="tech">Kubernetes</span><span class="tech">Terraform</span><span class="tech">GitHub Actions</span></dd></div>
+      <div class="spec-row"><dt><span>06</span>Design</dt><dd><span class="tech">Figma</span><span class="tech">FigJam</span><span class="tech">Maze</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<!-- PLACEHOLDER: replace with a real, attributed client quote -->
+<section class="section" id="about" style="padding-top:0">
+  <div class="wrap">
+    <figure class="quote reveal" style="margin:0">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <div>
+        <blockquote>Brainum didn't just build what we asked for — they questioned it, <em>simplified it</em>, and shipped something our team actually wanted to use. It felt like having a CTO in the room.</blockquote>
+        <figcaption class="quote-by">
+          <div class="avatar" aria-hidden="true">AO</div>
+          <div><b>Client Name</b><small>Head of Operations, Company</small></div>
+        </figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ BRIEF BUILDER ============ -->
+<section class="section" id="start" style="padding-top:0">
+  <div class="wrap">
+    <div class="builder reveal">
+      <span class="eyebrow on-dark">Start a project</span>
+      <p class="sentence">
+        We want to build
+        <span class="pick"><label class="sr-only" for="bType">Project type</label><select id="bType">
+          <option>a web platform</option><option>a mobile app</option><option>an internal tool</option><option>a customer portal</option><option>a SaaS product</option><option>an AI-powered tool</option>
+        </select></span>
+        for
+        <span class="pick"><label class="sr-only" for="bInd">Industry</label><select id="bInd">
+          <option>logistics</option><option>fintech</option><option>healthcare</option><option>real estate</option><option>education</option><option>oil &amp; gas</option><option>retail</option><option>our startup</option>
+        </select></span>
+        that will
+        <span class="pick"><label class="sr-only" for="bGoal">Goal</label><select id="bGoal">
+          <option>save our team time</option><option>grow revenue</option><option>delight customers</option><option>replace old software</option><option>launch something new</option>
+        </select></span>.
+      </p>
+      <div class="builder-foot">
+        <a href="#contact" class="btn btn-primary" id="briefBtn" style="height:56px;padding:0 28px;font-size:16px">Send this brief
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <small><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1.5"/></svg>A strategist replies within 24 hours</small>
+        <small><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>NDA on request</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div>
+      <span class="eyebrow reveal">Questions</span>
+      <h2 class="h2 reveal d1" style="margin-top:18px">Good to know before we talk.</h2>
+      <p class="lead reveal d2">Anything else? <a href="#contact" style="color:var(--blue);font-weight:500">Ask us directly</a> — a real person answers.</p>
+    </div>
+    <div class="reveal d1">
+      <details open><summary>How much does a project cost?<span class="pm" aria-hidden="true"></span></summary><p>It depends on scope, but we always give a fixed estimate after Discovery, so there are no surprises. Most first versions land between a focused 8-week build and a 4-month platform. We'll tell you honestly if something can be done for less.</p></details>
+      <details><summary>Do we own the code?<span class="pm" aria-hidden="true"></span></summary><p>Yes — 100%. You own the source code, designs and infrastructure accounts from day one. We document everything so your own team, or anyone else, can take over.</p></details>
+      <details><summary>Do you work with clients outside Nigeria?<span class="pm" aria-hidden="true"></span></summary><p>Yes. We're based in Port Harcourt and work with teams across Africa, Europe and North America, with overlap on UK and US working hours.</p></details>
+      <details><summary>Can you take over an existing product?<span class="pm" aria-hidden="true"></span></summary><p>Often, yes. We start with a short technical audit, then give you a clear plan to stabilise, improve or rebuild — whichever makes the most sense for the business.</p></details>
+      <details><summary>What happens after launch?<span class="pm" aria-hidden="true"></span></summary><p>We offer monthly support and growth plans covering monitoring, security updates, bug fixes and new features — or a clean handover to your team.</p></details>
+    </div>
+  </div>
+</section>
+
+<span id="insights"></span>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#" class="logo">Brainum</a>
+        <p>A software studio in Port Harcourt, Nigeria. We blueprint and build products for ambitious teams worldwide.</p>
+        <form class="news" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓'">
+          <label class="sr-only" for="newsEmail">Email address</label>
+          <input id="newsEmail" type="email" placeholder="Monthly insights, no spam" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <div class="socials">
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21H9z"/></svg></a>
+          <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.2h1.7L7.4 4.73H5.58z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+          <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.97-.14.17-.29.19-.54.06a6.7 6.7 0 01-3.3-2.9c-.25-.43.25-.4.71-1.33.08-.17.04-.31-.02-.43l-.76-1.83c-.2-.48-.4-.41-.56-.42h-.48a.92.92 0 00-.66.31 2.8 2.8 0 00-.87 2.07 4.84 4.84 0 001 2.57 11.1 11.1 0 004.25 3.76c1.6.68 2.21.74 3 .62.49-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.17-.48-.29z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li><a href="#services">Custom software</a></li><li><a href="#services">Mobile apps</a></li><li><a href="#services">Product &amp; UX design</a></li><li><a href="#services">Cloud &amp; DevOps</a></li><li><a href="#services">Discovery sprint</a></li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#process">Process</a></li><li><a href="#insights">Insights</a></li><li><a href="#">Careers</a></li></ul>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <ul>
+          <li><a href="mailto:hello@brainum.dev">hello@brainum.dev</a></li>
+          <li><a href="tel:+234012345678">+234 01 234 5678</a></li>
+          <li>Port Harcourt, Rivers State, Nigeria</li>
+          <li style="margin-top:6px;font-family:var(--mono);font-size:12.5px;color:#6E7A96">Mon–Fri · 8:00–18:00 WAT</li>
+        </ul>
+        <a href="#" class="travel-link">Brainum Travel <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr">2026</span> Brainum. All rights reserved.</span>
+      <div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+    </div>
+  </div>
+  <div class="foot-word" aria-hidden="true">Brainum</div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // Nav border on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // Mobile menu
+  const btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+  const setMenu = open => {
+    btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('open', open); document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  // Blueprint ↔ Build compare
+  const compare = document.getElementById('compare'), range = document.getElementById('compareRange');
+  const bp = document.getElementById('bpLayer');
+  bp.insertBefore(document.getElementById('ui').cloneNode(true), bp.firstChild);
+  bp.querySelector('.ui').removeAttribute('id');
+  const setPos = v => compare.style.setProperty('--pos', v + '%');
+  range.addEventListener('input', () => setPos(range.value));
+  if (!reduce) {
+    // intro sweep: start fully blueprint, settle at 50%
+    let start = null; setPos(100);
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    const run = ts => { start ??= ts; const t = Math.min((ts - start) / 1600, 1);
+      const v = 100 - 50 * ease(t); setPos(v); range.value = v; if (t < 1) requestAnimationFrame(run); };
+    setTimeout(() => requestAnimationFrame(run), 700);
+  }
+
+  // Reveal on scroll + terminal playback + counters
+  const io = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    e.target.querySelectorAll?.('.art-term').forEach(t => t.classList.add('play'));
+    io.unobserve(e.target);
+  }), {threshold:.14, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  const counters = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || '';
+    counters.unobserve(el);
+    if (reduce) return;
+    let s = null; const step = ts => { s ??= ts; const t = Math.min((ts - s) / 1200, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - t, 3))) + suf; if (t < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), {threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(el => counters.observe(el));
+
+  // Brief builder → carries choices to the contact page
+  const bType = document.getElementById('bType'), bInd = document.getElementById('bInd'), bGoal = document.getElementById('bGoal');
+  const brief = document.getElementById('briefBtn');
+  const sizeSelect = s => { // shrink-wrap each select to its chosen text
+    const m = document.createElement('span'); m.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font:inherit;letter-spacing:inherit';
+    m.textContent = s.options[s.selectedIndex].text; s.parentNode.appendChild(m);
+    s.style.width = (m.getBoundingClientRect().width + parseFloat(getComputedStyle(s).fontSize) * 1.15) + 'px'; m.remove();
+  };
+  const updateBrief = () => {
+    [bType, bInd, bGoal].forEach(sizeSelect);
+    const q = new URLSearchParams({type:bType.value, industry:bInd.value, goal:bGoal.value});
+    brief.href = 'contact.html?' + q.toString();
+  };
+  [bType, bInd, bGoal].forEach(s => s.addEventListener('change', updateBrief));
+  document.fonts?.ready.then(updateBrief); updateBrief();
+  addEventListener('resize', () => [bType, bInd, bGoal].forEach(sizeSelect));
+})();
+</script>
+</body>
+</html>

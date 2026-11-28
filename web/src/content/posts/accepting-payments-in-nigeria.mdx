@@ -1,0 +1,98 @@
+Nigeria is now one of the most active digital-payment markets in the world. According to NIBSS, the value of electronic payments processed in 2024 reached roughly **₦1.07 quadrillion** — up nearly 80% from about ₦600 trillion in 2023 — across **11.2 billion transactions**.
+
+<Stats
+  items={[
+    ["₦1.07 qn", "value of NIBSS e-payment transactions in 2024"],
+    ["11.2 bn", "transactions in 2024, up from 9.7 bn in 2023"],
+    ["₦89.5 tn", "processed in July 2024 alone — the highest month on record"],
+  ]}
+/>
+
+Your customers already expect to pay instantly, by card, transfer or USSD. Integrating a payment gateway to accept those payments takes an afternoon. Building payments that are **correct** — where every naira is accounted for, nothing is charged twice and finance can reconcile at month end — takes a lot more care.
+
+These are the principles we follow on every payments project.
+
+## 1. Offer the methods people actually use
+
+Cards are only part of the picture. Many customers prefer to pay by **bank transfer**, often to a dedicated virtual account number, and **USSD** remains important for users without smartphones or reliable data. Most Nigerian gateways support all three through a single checkout.
+
+Offer the methods your customers use, put the most common one first, and make sure the experience works on a small screen with a weak connection.
+
+## 2. Never trust the browser to tell you a payment succeeded
+
+The most common payments bug we see: the app marks an order as paid because the user was redirected to a "success" page.
+
+Redirects can be faked, interrupted or never arrive — the user closes the tab, the network drops, the phone dies. **The source of truth is your server confirming with the payment provider.** Always:
+
+1. Receive the provider's **webhook** on your server.
+2. **Verify** its signature using your secret key, so you know it really came from the provider.
+3. **Re-query** the transaction through the provider's verification API to confirm the status and amount.
+4. Only then mark the order as paid.
+
+<Callout title="Check the amount, not just the status">
+  Confirm that the amount and currency paid match what you expected. A "successful" payment of ₦100 against a ₦100,000
+  invoice is still a problem.
+</Callout>
+
+## 3. Make everything idempotent
+
+Webhooks can arrive more than once. Users double-tap "Pay". Mobile apps retry requests after a timeout. Without protection, any of these can ship an order twice or credit a wallet twice.
+
+- Use the provider's **transaction reference** as a unique key. If you've already processed it, acknowledge the webhook and do nothing else.
+- Generate your own **idempotency key** for every payment attempt and enforce uniqueness at the database level, not just in application code.
+- Wrap "mark paid" and "fulfil order" in a single database transaction.
+
+## 4. Design for "pending"
+
+Transfers and USSD payments aren't always instant, and card payments can be held for checks. A payment that's neither confirmed nor failed is a normal state, not an error.
+
+Model payments as a **state machine** — `initiated → pending → successful | failed | reversed` — and design the UI for each state. Tell the customer what's happening ("We're waiting for your bank to confirm — this usually takes under a minute") instead of leaving them on a spinner wondering whether to pay again.
+
+Run a scheduled job that re-checks stale pending payments, so nothing is stuck forever because a webhook was missed.
+
+## 5. Store money properly
+
+- Store amounts as **integers in the smallest unit** (kobo), never floating-point numbers. `0.1 + 0.2` is not `0.3` in most programming languages.
+- Always store the **currency** alongside the amount.
+- Record every money movement in an **append-only ledger**. Never edit a balance directly — add an entry that explains why it changed.
+
+A ledger means any balance can be traced back to its source, which makes audits, disputes and debugging dramatically easier.
+
+<PostImage caption="Daily reconciliation turns month-end detective work into a five-minute check." />
+
+## 6. Reconcile every day
+
+Even with perfect code, money goes astray: a bank reversal, a chargeback, a webhook that never arrived, or a customer who paid the wrong amount to the right account.
+
+Build an automated **daily reconciliation** that compares your ledger with the provider's settlement reports and flags anything that doesn't match. On one invoicing product we built, automatic matching against virtual account numbers reconciled **92% of payments** without a human touching them — and the remaining 8% were surfaced the same day, not at month end.
+
+## 7. Keep card data out of your systems
+
+Let the gateway's hosted checkout or SDK collect card details, so raw card numbers never touch your servers. That keeps you out of the most demanding parts of PCI DSS compliance. Store only the tokens and references the provider gives you.
+
+## The payments checklist
+
+<Checklist>
+
+- Card, transfer and USSD offered where customers expect them
+- Payment status confirmed server-side via verified webhook + verification API
+- Amount and currency checked, not just status
+- Idempotency on webhooks, payment attempts and fulfilment
+- Pending state modelled and explained to the customer
+- Scheduled job to re-check stale pending payments
+- Amounts stored as integers in kobo, with currency
+- Append-only ledger for every money movement
+- Automated daily reconciliation against settlement reports
+- No raw card data stored or logged
+
+</Checklist>
+
+Getting this right isn't glamorous, but it's the difference between a product your finance team trusts and one they quietly double-check in a spreadsheet.
+
+<Sources>
+
+1. NIBSS 2024 e-payment figures as reported by [Nairametrics](https://nairametrics.com/2025/01/29/e-payment-transactions-in-nigeria-hit-all-time-high-of-n1-07-quadrillion-in-2024) and [Daily Trust](https://dailytrust.com/e-payment-transactions-in-nigeria-hit-all-time-high-of-n1-07-quadrillion-in-2024).
+2. July 2024 NIP record — [Nairametrics](https://nairametrics.com/2024/09/25/nibss-e-payment-transactions-in-nigeria-hit-n89-5-trillion-in-july-2024-highest-monthly-record).
+3. Central Bank of Nigeria, [Payment modes in Nigeria](https://www.cbn.gov.ng/PaymentsSystem/modes.html).
+
+</Sources>
